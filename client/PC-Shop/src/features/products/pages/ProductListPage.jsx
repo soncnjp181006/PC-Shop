@@ -351,12 +351,14 @@ const ProductListPage = () => {
   /* ── Fetch whenever filters or page changes ── */
   useEffect(() => {
     // Sync URL params
-    const urlP = {};
+    const urlP = new URLSearchParams();
     Object.entries(filters).forEach(([k, v]) => {
-      if (v !== '' && v !== false && v !== null) urlP[k] = v;
+      if (v !== '' && v !== false && v !== null && v !== undefined) {
+        urlP.set(k, String(v));
+      }
     });
-    if (pagination.page > 1) urlP.page = String(pagination.page);
-    if (pagination.limit !== 20) urlP.limit = String(pagination.limit);
+    if (pagination.page > 1) urlP.set('page', String(pagination.page));
+    if (pagination.limit !== 20) urlP.set('limit', String(pagination.limit));
     setSearchParams(urlP, { replace: true });
 
     // Build API params
@@ -946,8 +948,8 @@ const ProductListPage = () => {
                         <span key={`d${idx}`} className="page-dots">…</span>
                       ) : (
                         <button key={item}
-                          className={`page-index ${pagination.page === item ? 'active' : ''}`}
-                          onClick={() => setPagination(p => ({ ...p, page: item }))}>
+                          className={`page-index ${pagination.page === Number(item) ? 'active' : ''}`}
+                          onClick={() => setPagination(p => ({ ...p, page: Number(item) }))}>
                           {item}
                         </button>
                       )
