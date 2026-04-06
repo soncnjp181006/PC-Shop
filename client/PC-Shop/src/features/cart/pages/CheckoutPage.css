@@ -169,10 +169,6 @@ html.light {
 
 .checkout-card-title-icon {
   color: var(--checkout-accent);
-}
-}
-
-.checkout-card-title-icon {
   flex-shrink: 0;
   opacity: 0.9;
 }
@@ -266,6 +262,7 @@ html.light {
   line-height: 1.45;
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -629,6 +626,7 @@ html.light {
   margin-bottom: 6px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -993,7 +991,6 @@ html.light {
   font-size: 0.92rem;
   margin-bottom: 4px;
   color: var(--checkout-text-primary);
-}
 }
 
 .delivery-estimate span {
