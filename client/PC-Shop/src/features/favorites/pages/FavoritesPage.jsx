@@ -181,16 +181,16 @@ const FavoritesPage = () => {
 
       {/* Delete Confirmation Modal */}
       {deleteConfirm && createPortal(
-        <div className="modal-overlay" onClick={() => setDeleteConfirm(null)}>
-          <div className="modal-content glass-panel" onClick={e => e.stopPropagation()}>
-            <div className="modal-header">
+        <div className="fav-modal-overlay" onClick={() => setDeleteConfirm(null)}>
+          <div className="fav-modal-content glass-panel" onClick={e => e.stopPropagation()}>
+            <div className="fav-modal-header">
               <div className="warning-icon-box">
                 <AlertCircle size={32} />
               </div>
               <h2>Xác nhận xóa</h2>
             </div>
             <p>Bạn có chắc chắn muốn xóa <strong>{deleteConfirm.name}</strong> khỏi danh sách yêu thích?</p>
-            <div className="modal-actions">
+            <div className="fav-modal-actions">
               <button className="btn-modal-cancel" onClick={() => setDeleteConfirm(null)}>Hủy</button>
               <button className="btn-modal-confirm" onClick={confirmDelete} disabled={isActionLoading}>
                 {isActionLoading ? <Loader2 className="animate-spin" size={18} /> : 'Đồng ý xóa'}
