@@ -1,17 +1,28 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
+import { Search, X } from 'lucide-react';
 import { apiFetch, cartApi } from '../../utils/api';
 import './Header.css';
 
 const Header = () => {
   const [user, setUser] = useState(null);
   const [cartItemsCount, setCartItemsCount] = useState(0);
-  const [searchQuery, setSearchQuery] = useState('');
+  const location = useLocation();
+  const navigate = useNavigate();
+  
+  // Lấy query từ URL nếu có
+  const queryParams = new URLSearchParams(location.search);
+  const initialQuery = queryParams.get('q') || '';
+  
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [isDarkMode, setIsDarkMode] = useState(() => localStorage.getItem('theme') !== 'light');
   const [isScrolled, setIsScrolled] = useState(false);
-  
-  const navigate = useNavigate();
-  const location = useLocation();
+
+  // Cập nhật searchQuery khi URL thay đổi (ví dụ: quay lại trang hoặc gõ trực tiếp URL)
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get('q') || '';
+    setSearchQuery(q);
+  }, [location.search]);
 
   const fetchCartCount = useCallback(async () => {
     const token = localStorage.getItem('access_token');
@@ -72,8 +83,19 @@ const Header = () => {
 
   const handleSearch = (e) => {
     e.preventDefault();
-    if (searchQuery.trim()) {
-      navigate(`/products?q=${encodeURIComponent(searchQuery.trim())}`);
+    const query = searchQuery.trim();
+    if (query) {
+      navigate(`/products?q=${encodeURIComponent(query)}`);
+    } else {
+      navigate('/products');
+    }
+  };
+
+  const handleClearSearch = () => {
+    setSearchQuery('');
+    // Nếu đang ở trang sản phẩm, cập nhật URL luôn
+    if (location.pathname === '/products') {
+      navigate('/products');
     }
   };
 
@@ -110,19 +132,20 @@ const Header = () => {
         </div>
 
         <div className="header-center mobile-hidden">
-          <form className="search-bar" onSubmit={handleSearch}>
+          <form className="header-search-wrap" onSubmit={handleSearch}>
+            <Search size={16} className="header-search-icon" />
             <input 
               type="text" 
               placeholder="Tìm linh kiện, máy tính..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              className="header-search-input"
             />
-            <button type="submit" className="search-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </button>
+            {searchQuery && (
+              <button type="button" className="header-search-clear" onClick={handleClearSearch}>
+                <X size={14} />
+              </button>
+            )}
           </form>
         </div>
 

@@ -271,8 +271,14 @@ const ProductListPage = () => {
     in_stock:    searchParams.get('in_stock') === 'true',
   });
 
-  const searchDebRef = useRef(null);
-  const [searchInput, setSearchInput] = useState(filters.q);
+  // Sync filters with URL (quan trọng để Header search hoạt động)
+  useEffect(() => {
+    const q = searchParams.get('q') || '';
+    if (q !== filters.q) {
+      setFilters(prev => ({ ...prev, q }));
+      setPagination(prev => ({ ...prev, page: 1 }));
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     let alive = true;
@@ -481,18 +487,9 @@ const ProductListPage = () => {
 
   const clearFilters = useCallback(() => {
     setFilters(INIT_FILTERS);
-    setSearchInput('');
     setExpandedIds([]);
     setPagination(prev => ({ ...prev, page: 1 }));
   }, []);
-
-  /* ── Debounced search ── */
-  const handleSearchChange = (e) => {
-    const val = e.target.value;
-    setSearchInput(val);
-    clearTimeout(searchDebRef.current);
-    searchDebRef.current = setTimeout(() => applyFilter('q', val), 400);
-  };
 
   /* ── Favorite toggle ── */
   const toggleFav = useCallback(async (id) => {
@@ -823,22 +820,6 @@ const ProductListPage = () => {
               <span className="accent-text">Khám phá</span> sản phẩm
             </h1>
             <p className="list-subtitle">Linh kiện PC & phụ kiện gaming cao cấp chính hãng</p>
-          </div>
-
-          {/* Inline search */}
-          <div className="search-input-wrap">
-            <Search size={15} className="search-icon" />
-            <input
-              type="text"
-              placeholder="Tìm kiếm sản phẩm..."
-              value={searchInput}
-              onChange={handleSearchChange}
-            />
-            {searchInput && (
-              <button className="search-clear-btn" onClick={() => { setSearchInput(''); applyFilter('q', ''); }}>
-                <X size={13} />
-              </button>
-            )}
           </div>
         </div>
 
