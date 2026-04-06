@@ -157,7 +157,6 @@ const RegisterForm = ({ toggleMode }) => {
             checked={isTermsAccepted}
             onChange={(e) => setIsTermsAccepted(e.target.checked)}
             disabled={isLoading}
-            style={{ display: 'none' }}
           />
           <span className="checkmark"></span>
           Đồng ý với <a href="#terms" className="term-link">Điều khoản dịch vụ</a>
@@ -173,9 +172,12 @@ const RegisterForm = ({ toggleMode }) => {
       </button>
 
       <div className="auth-switch">
-        <span>Đã có tài khoản? </span>
+        <span>Đã có tài khoản?</span>
         <button type="button" onClick={toggleMode} className="switch-btn" disabled={isLoading}>
-          ĐĂNG NHẬP
+          Đăng nhập ngay
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
         </button>
       </div>
     </form>

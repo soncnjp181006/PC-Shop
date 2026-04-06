@@ -4,6 +4,7 @@ import InputField from '../../../components/common/InputField/InputField';
 
 const LoginForm = ({ toggleMode }) => {
   const [formData, setFormData] = useState({ email: '', password: '' });
+  const [rememberMe, setRememberMe] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();
@@ -101,7 +102,12 @@ const LoginForm = ({ toggleMode }) => {
 
       <div className="form-actions-row">
         <label className="checkbox-container">
-          <input type="checkbox" disabled={loading} style={{ display: 'none' }} />
+          <input 
+            type="checkbox" 
+            checked={rememberMe}
+            onChange={(e) => setRememberMe(e.target.checked)}
+            disabled={loading} 
+          />
           <span className="checkmark"></span>
           Ghi nhớ đăng nhập
         </label>
@@ -114,9 +120,12 @@ const LoginForm = ({ toggleMode }) => {
       </button>
 
       <div className="auth-switch">
-        <span>Chưa có tài khoản? </span>
+        <span>Chưa có tài khoản?</span>
         <button type="button" onClick={toggleMode} className="switch-btn" disabled={loading}>
-          ĐĂNG KÝ NGAY
+          Đăng ký ngay
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
         </button>
       </div>
     </form>
