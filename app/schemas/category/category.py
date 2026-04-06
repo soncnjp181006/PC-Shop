@@ -21,6 +21,7 @@ class CategoryOut(CategoryBase):
     id: int
     created_at: datetime
     updated_at: Optional[datetime] = None
+    product_count: int = 0
 
     model_config = ConfigDict(from_attributes=True)
 
