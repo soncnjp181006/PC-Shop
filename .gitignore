@@ -18,7 +18,6 @@ coverage.xml
 *.cover
 *.log
 .DS_Store
-.env
 *.sql
 *.sql.gz
 uploads/
